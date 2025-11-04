@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Savory Moments - Fine Dining</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Playfair Display (serif) & Inter (sans-serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Playfair+Display:ital,wght@0,700;1,500&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* Custom styles for our restaurant theme */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FDFBF7;
+            /* A warm, off-white */
+        }
+
+        /* Using .font-serif utility class from Tailwind for this */
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* This is the key for our multi-page feel */
+        .page-section {
+            display: none;
+            /* Hide all pages by default */
+        }
+
+        /* Show the active page */
+        .page-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        /* Fade-in animation for page transitions */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Style for the active navigation link */
+        .nav-link.active {
+            color: #D97706;
+            /* Amber-600 */
+            border-bottom: 2px solid #D97706;
+            padding-bottom: 2px;
+        }
+
+        /* Custom message box for form submission */
+        #message-box {
+            position: fixed;
+            top: -150px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: white;
+            color: #44403C;
+            /* Stone-700 */
+            padding: 16px 24px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transition: top 0.5s ease-in-out;
+            z-index: 100;
+            border: 1px solid #e2e8f0;
+        }
+
+        #message-box.show {
+            top: 20px;
+        }
+    </style>
+</head>
+
+<body class="text-stone-700">
+
+    <!-- Header & Navigation -->
+    <header class="bg-white/95 shadow-md sticky top-0 z-50 backdrop-blur-sm">
+        <nav class="container mx-auto px-6 py-5 flex justify-between items-center">
+            <!-- Brand Logo/Name -->
+            <a href="#" class="nav-link text-3xl font-bold font-serif text-stone-800" data-page="home">
+                CHANDIGARH FOOD FAMILY
+            </a>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-button" class="md:hidden text-stone-700 focus:outline-none">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16">
+                    </path>
+                </svg>
+            </button>
+
+            <!-- Desktop Navigation -->
+            <div class="hidden md:flex space-x-8 items-center">
+                <a href="#" class="nav-link text-lg text-stone-600 hover:text-amber-600 transition duration-300"
+                    data-page="home">Home</a>
+                <a href="#" class="nav-link text-lg text-stone-600 hover:text-amber-600 transition duration-300"
+                    data-page="menu">Menu</a>
+                <a href="#" class="nav-link text-lg text-stone-600 hover:text-amber-600 transition duration-300"
+                    data-page="about">About</a>
+                <a href="#" class="nav-link text-lg text-stone-600 hover:text-amber-600 transition duration-300"
+                    data-page="contact">Contact</a>
+                <a href="#"
+                    class="nav-link bg-amber-800 text-white px-5 py-2 rounded-full hover:bg-amber-900 transition duration-300 shadow-sm"
+                    data-page="contact">
+                    Book a Table
+                </a>
+            </div>
+        </nav>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg border-t border-stone-200">
+            <a href="#" class="nav-link block px-6 py-4 text-lg text-stone-600 hover:bg-stone-50"
+                data-page="home">Home</a>
+            <a href="#" class="nav-link block px-6 py-4 text-lg text-stone-600 hover:bg-stone-50"
+                data-page="menu">Menu</a>
+            <a href="#" class="nav-link block px-6 py-4 text-lg text-stone-600 hover:bg-stone-50"
+                data-page="about">About</a>
+            <a href="#" class="nav-link block px-6 py-4 text-lg text-stone-600 hover:bg-stone-50"
+                data-page="contact">Contact</a>
+            <a href="#"
+                class="nav-link block px-6 py-4 text-white bg-amber-800 text-center font-medium m-4 rounded-full"
+                data-page="contact">
+                Book a Table
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main>
+
+        <!-- === HOME PAGE === -->
+        <section id="page-home" class="page-section active">
+            <!-- Hero Section -->
+            <div class="h-[calc(100vh-84px)] min-h-[600px] w-full bg-cover bg-center bg-fixed"
+                style="background-image: url('https://images.pexels.com/photos/262978/pexels-photo-262978.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1')">
+                <div class="h-full w-full bg-black bg-opacity-50 flex items-center justify-center">
+                    <div class="text-center text-white p-4 max-w-2xl">
+                        <h1 class="text-5xl md:text-7xl font-bold font-serif italic mb-6">A Taste of Tradition</h1>
+                        <p class="text-xl md:text-2xl mb-10 text-stone-200">Experience culinary excellence and
+                            unforgettable moments in an atmosphere of pure elegance.</p>
+                        <a href="#"
+                            class="nav-link bg-amber-800 text-white px-10 py-4 rounded-full text-lg font-medium hover:bg-amber-900 transition duration-300 shadow-lg"
+                            data-page="menu">
+                            Explore Our Menu
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured Dishes -->
+            <div class="py-24 bg-white">
+                <div class="container mx-auto px-6">
+                    <h2 class="text-4xl font-bold font-serif text-center text-stone-800 mb-16">Chef's Recommendations
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                        <!-- Featured Item 1 -->
+                        <div
+                            class="bg-white rounded-lg shadow-xl overflow-hidden group transition-all duration-300 hover:shadow-2xl">
+                            <img src="https://images.pexels.com/photos/3186654/pexels-photo-3186654.jpeg?auto=compress&cs=tinysrgb&w=600"
+                                alt="Food pic of steak"
+                                class="w-full h-64 object-cover transform transition-transform duration-500 group-hover:scale-110"
+                                onerror="this.src='https://placehold.co/600x400/E9C8B9/8C5A4A?text=Grilled+Ribeye+Steak'">
+                            <div class="p-6">
+                                <h3 class="text-2xl font-bold font-serif text-amber-900 mb-2">Grilled Ribeye Steak</h3>
+                                <p class="text-stone-600 mb-4">Aged 30 days, served with a red wine reduction and
+                                    truffle potatoes.</p>
+                            </div>
+                        </div>
+                        <!-- Featured Item 2 -->
+                        <div
+                            class="bg-white rounded-lg shadow-xl overflow-hidden group transition-all duration-300 hover:shadow-2xl">
+                            <img src="https://images.pexels.com/photos/2333068/pexels-photo-2333068.jpeg?auto=compress&cs=tinysrgb&w=600"
+                                alt="Food pic of scallops"
+                                class="w-full h-64 object-cover transform transition-transform duration-500 group-hover:scale-110"
+                                onerror="this.src='https://placehold.co/600x400/C0D6E4/3B5998?text=Pan-Seared+Scallops'">
+                            <div class="p-6">
+                                <h3 class="text-2xl font-bold font-serif text-amber-900 mb-2">Pan-Seared Scallops</h3>
+                                <p class="text-stone-600 mb-4">With a creamy lemon-butter sauce and fresh asparagus.</p>
+                            </div>
+                        </div>
+                        <!-- Featured Item 3 -->
+                        <div
+                            class="bg-white rounded-lg shadow-xl overflow-hidden group transition-all duration-300 hover:shadow-2xl">
+                            <img src="https://images.pexels.com/photos/3622479/pexels-photo-3622479.jpeg?auto=compress&cs=tinysrgb&w=600"
+                                alt="Food pic of dessert"
+                                class="w-full h-64 object-cover transform transition-transform duration-500 group-hover:scale-110"
+                                onerror="this.src='https://placehold.co/600x400/FADADD/D1364E?text=Chocolate+Lava+Cake'">
+                            <div class="p-6">
+                                <h3 class="text-2xl font-bold font-serif text-amber-900 mb-2">Molten Chocolate Cake</h3>
+                                <p class="text-stone-600 mb-4">Decadent dark chocolate with a liquid center, and
+                                    raspberry coulis.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- === MENU PAGE === -->
+        <section id="page-menu" class="page-section py-20">
+            <div class="container mx-auto px-6">
+                <h1 class="text-5xl font-bold font-serif text-center text-stone-800 mb-16">Our Full Menu</h1>
+
+                <!-- Appetizers -->
+                <h2 class="text-3xl font-serif font-bold text-amber-900 mb-8 border-b-2 border-amber-800 pb-2">
+                    Appetizers</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-8 mb-16">
+                    <!-- Menu Item -->
+                    <div class="flex items-start space-x-4">
+                        <img src="https://images.pexels.com/photos/5639430/pexels-photo-5639430.jpeg?auto=compress&cs=tinysrgb&w=400"
+                            alt="Food pic of Bruschetta"
+                            class="w-24 h-24 object-cover rounded-lg shadow-md flex-shrink-0"
+                            onerror="this.src='https://placehold.co/150x150/F5E5C0/6D4C41?text=Bruschetta'">
+                        <div>
+                            <h3 class="text-xl font-bold font-serif text-stone-800">Tuscan Bruschetta</h3>
+                            <p class="text-stone-600 text-sm mb-1">Vine-ripened tomatoes, fresh basil, garlic, and
+                                balsamic glaze on toasted artisan bread.</p>
+                            <span class="text-lg font-bold text-amber-800">140</span>
+                        </div>
+                    </div>
+                    <!-- Menu Item -->
+                    <div class="flex items-start space-x-4">
+                        <img src="https://images.pexels.com/photos/10955734/pexels-photo-10955734.jpeg?auto=compress&cs=tinysrgb&w=400"
+                            alt="Food pic of Calamari" class="w-24 h-24 object-cover rounded-lg shadow-md flex-shrink-0"
+                            onerror="this.src='https://placehold.co/150x150/FADADD/D1364E?text=Calamari'">
+                        <div>
+                            <h3 class="text-xl font-bold font-serif text-stone-800">Crispy Calamari</h3>
+                            <p class="text-stone-600 text-sm mb-1">Lightly fried, served with a zesty marinara and
+                                lemon-aioli dipping sauces.</p>
+                            <span class="text-lg font-bold text-amber-800">180</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Courses -->
+                <h2 class="text-3xl font-serif font-bold text-amber-900 mb-8 border-b-2 border-amber-800 pb-2">Main
+                    Courses</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-8 mb-16">
+                    <!-- Menu Item -->
+                    <div class="flex items-start space-x-4">
+                        <img src="https://images.pexels.com/photos/769289/pexels-photo-769289.jpeg?auto=compress&cs=tinysrgb&w=400"
+                            alt="Food pic of Filet Mignon"
+                            class="w-24 h-24 object-cover rounded-lg shadow-md flex-shrink-0"
+                            onerror="this.src='https://placehold.co/150x150/E9C8B9/8C5A4A?text=Filet+Mignon'">
+                        <div>
+                            <h3 class="text-xl font-bold font-serif text-stone-800">Filet Mignon (8oz)</h3>
+                            <p class="text-stone-600 text-sm mb-1">Center-cut tenderloin, garlic mashed potatoes,
+                                grilled asparagus, and a port wine reduction.</p>
+                            <span class="text-lg font-bold text-amber-800">420</span>
+                        </div>
+                    </div>
+                    <!-- Menu Item -->
+                    <div class="flex items-start space-x-4">
+                        <img src="https://images.pexels.com/photos/376361/pexels-photo-376361.jpeg?auto=compress&cs=tinysrgb&w=400"
+                            alt="Food pic of Salmon" class="w-24 h-24 object-cover rounded-lg shadow-md flex-shrink-0"
+                            onerror="this.src='https://placehold.co/150x150/D4E0B3/4B5C3D?text=Salmon'">
+                        <div>
+                            <h3 class="text-xl font-bold font-serif text-stone-800">Pan-Seared Salmon</h3>
+                            <p class="text-stone-600 text-sm mb-1">With a dill cream sauce, roasted root vegetables, and
+                                quinoa pilaf.</p>
+                            <span class="text-lg font-bold text-amber-800">340</span>
+                        </div>
+                    </div>
+                    <!-- Menu Item -->
+                    <div class="flex items-start space-x-4">
+                        <img src="https://images.pexels.com/photos/1256865/pexels-photo-1256865.jpeg?auto=compress&cs=tinysrgb&w=400"
+                            alt="Food pic of Pasta" class="w-24 h-24 object-cover rounded-lg shadow-md flex-shrink-0"
+                            onerror="this.src='https://placehold.co/150x150/FFDAB9/D2691E?text=Pasta'">
+                        <div>
+                            <h3 class="text-xl font-bold font-serif text-stone-800">Lobster Ravioli</h3>
+                            <p class="text-stone-600 text-sm mb-1">Handmade ravioli in a light vodka-cream sauce with
+                                fresh chives.</p>
+                            <span class="text-lg font-bold text-amber-800">360</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Desserts -->
+                <h2 class="text-3xl font-serif font-bold text-amber-900 mb-8 border-b-2 border-amber-800 pb-2">Desserts
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-8">
+                    <!-- Menu Item -->
+                    <div class="flex items-start space-x-4">
+                        <img src="https://images.pexels.com/photos/2693447/pexels-photo-2693447.jpeg?auto=compress&cs=tinysrgb&w=400"
+                            alt="Food pic of Tiramisu" class="w-24 h-24 object-cover rounded-lg shadow-md flex-shrink-0"
+                            onerror="this.src='https://placehold.co/150x150/FFF8E1/6D4C41?text=Tiramisu'">
+                        <div>
+                            <h3 class="text-xl font-bold font-serif text-stone-800">CHENNAI</h3>
+                            <p class="text-stone-600 text-sm mb-1">Espresso-soaked ladyfingers layered with mascarpone
+                                cream and cocoa.</p>
+                            <span class="text-lg font-bold text-amber-800">150</span>
+                        </div>
+                    </div>
+                    <!-- Menu Item -->
+                    <div class="flex items-start space-x-4">
+                        <img src="https://images.pexels.com/photos/1126359/pexels-photo-1126359.jpeg?auto=compress&cs=tinysrgb&w=400"
+                            alt="Food pic of Cheesecake"
+                            class="w-24 h-24 object-cover rounded-lg shadow-md flex-shrink-0"
+                            onerror="this.src='https://placehold.co/150x150/C0D6E4/3B5998?text=Cheesecake'">
+                        <div>
+                            <h3 class="text-xl font-bold font-serif text-stone-800">DELHI</h3>
+                            <p class="text-stone-600 text-sm mb-1">Rich and creamy, served with a fresh strawberry
+                                compote.</p>
+                            <span class="text-lg font-bold text-amber-800">140</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- === ABOUT PAGE === -->
+        <section id="page-about" class="page-section py-24 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="flex flex-col lg:flex-row items-center gap-16">
+                    <div class="lg:w-1/2">
+                        <img src="https://images.pexels.com/photos/3814446/pexels-photo-3814446.jpeg?auto=compress&cs=tinysrgb&w=600"
+                            alt="Our head chef in the kitchen" class="rounded-lg shadow-2xl w-full h-auto object-cover"
+                            style="max-height: 700px;"
+                            onerror="this.src='https://placehold.co/600x700/FFF8E1/6D4C41?text=Our+Head+Chef'">
+                    </div>
+                    <div class="lg:w-1/2">
+                        <h1 class="text-5xl font-bold font-serif text-stone-800 mb-6">Our Culinary Philosophy</h1>
+                        <p class="text-lg text-stone-600 mb-6 leading-relaxed">
+                            At Savory Moments, we believe that food is more than just sustenance; it's an experience.
+                            Founded by Chef Elara Vance in 2005, our restaurant was born from a passion for blending
+                            timeless family recipes with innovative, modern techniques.
+                        </p>
+                        <p class="text-lg text-stone-600 mb-6 leading-relaxed">
+                            Our commitment to "farm-to-table" isn't just a trend—it's our promise. We partner with local
+                            farms and purveyors to source the freshest, seasonal ingredients. This dedication ensures
+                            that every dish we serve is vibrant, authentic, and of the highest quality.
+                        </p>
+                        <p class="text-lg text-stone-600 mb-8 leading-relaxed">
+                            We invite you to join us and become part of our story, to create your own savory moments
+                            that will last a lifetime.
+                            </D>
+                            <a href="#"
+                                class="nav-link bg-amber-800 text-white px-8 py-3 rounded-full text-lg font-medium hover:bg-amber-900 transition duration-300 shadow-sm"
+                                data-page="contact">
+                                Make a Reservation
+                            </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- === CONTACT PAGE === -->
+        <section id="page-contact" class="page-section py-24">
+            <div class="container mx-auto px-6">
+                <h1 class="text-5xl font-bold font-serif text-center text-stone-800 mb-16">Contact & Reservations</h1>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                    <!-- Reservation Form -->
+                    <div class="bg-white p-8 md:p-12 rounded-lg shadow-2xl">
+                        <h2 class="text-3xl font-serif font-bold text-amber-900 mb-8">Book Your Table</h2>
+                        <form id="contact-form">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                                <div>
+                                    <label for="name" class="block text-stone-600 mb-2">Name</label>
+                                    <input type="text" id="name" name="name"
+                                        class="w-full px-4 py-3 border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-600"
+                                        required>
+                                </div>
+                                <div>
+                                    <label for="phone" class="block text-stone-600 mb-2">Phone</label>
+                                    <input type="tel" id="phone" name="phone"
+                                        class="w-full px-4 py-3 border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-600"
+                                        required>
+                                </div>
+                                <div>
+                                    <label for="date" class="block text-stone-600 mb-2">Date</label>
+                                    <input type="date" id="date" name="date"
+                                        class="w-full px-4 py-3 border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-600"
+                                        required>
+                                </div>
+                                <div>
+                                    <label for="time" class="block text-stone-600 mb-2">Time</label>
+                                    <input type="time" id="time" name="time"
+                                        class="w-full px-4 py-3 border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-600"
+                                        required>
+                                </div>
+                            </div>
+                            <div class="mb-6">
+                                <label for="guests" class="block text-stone-600 mb-2">Number of Guests</label>
+                                <input type="number" id="guests" name="guests" min="1"
+                                    class="w-full px-4 py-3 border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-600"
+                                    required>
+                            </div>
+                            <div class="mb-8">
+                                <label for="message" class="block text-stone-600 mb-2">Special Requests
+                                    (Optional)</label>
+                                <textarea id="message" name="message" rows="4"
+                                    class="w-full px-4 py-3 border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-600"></textarea>
+                            </div>
+                            <div class="text-left">
+                                <button type="submit"
+                                    class="bg-amber-800 text-white px-10 py-3 rounded-full text-lg font-medium hover:bg-amber-900 transition duration-300 shadow-lg">
+                                    Request Reservation
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Contact Info & Map -->
+                    <div>
+                        <div class="bg-white p-8 md:p-12 rounded-lg shadow-2xl mb-8">
+                            <h3 class="text-2xl font-serif font-bold text-amber-900 mb-6">Our Location</h3>
+                            <p class="text-lg text-stone-600 mb-4">
+                                123 Culinary Avenue<br>
+                                Flavor Town, CA 90210
+                            </p>
+                            <h3 class="text-2xl font-serif font-bold text-amber-900 mt-8 mb-4">Hours</h3>
+                            <p class="text-lg text-stone-600 mb-2"><span class="font-bold">Monday - Friday:</span> 5:00
+                                PM - 10:00 PM</p>
+                            <p class="text-lg text-stone-600"><span class="font-bold">Saturday - Sunday:</span> 4:00 PM
+                                - 11:00 PM</p>
+
+                            <h3 class="text-2xl font-serif font-bold text-amber-900 mt-8 mb-4">Call Us</h3>
+                            <p class="text-lg text-stone-600">(123) 456-7890</p>
+                        </div>
+                        <!-- Map Placeholder -->
+                        <div class="rounded-lg shadow-2xl overflow-hidden">
+                            <img src="https://images.pexels.com/photos/21014/pexels-photo.jpg?auto=compress&cs=tinysrgb&w=600"
+                                alt="Map to restaurant" class="w-full h-96 object-cover"
+                                onerror="this.src='https://placehold.co/600x400/D4E0B3/4B5C3D?text=Restaurant+Map+Location'">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-stone-900 text-stone-300 py-16">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-center md:text-left">
+                <div>
+                    <h3 class="text-2xl font-bold font-serif text-white mb-4">Savory Moments</h3>
+                    <p class="text-stone-400">CHANDIGARH<br> MOHALI Flavor Town, CA 90210</p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold font-serif text-white mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="nav-link text-stone-400 hover:text-white" data-page="home">Home</a></li>
+                        <li><a href="#" class="nav-link text-stone-400 hover:text-white" data-page="menu">Menu</a></li>
+                        <li><a href="#" class="nav-link text-stone-400 hover:text-white" data-page="about">About</a>
+                        </li>
+                        <li><a href="#" class="nav-link text-stone-400 hover:text-white" data-page="contact">Book</a>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold font-serif text-white mb-4">Follow Us</h3>
+                    <div class="flex justify-center md:justify-start space-x-6">
+                        <a href="#" class="text-stone-400 hover:text-white">Facebook</a>
+                        <a href="#" class="text-stone-400 hover:text-white">Instagram</a>
+                        <a href="#" class="text-stone-400 hover:text-white">TripAdvisor</a>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center text-stone-500 border-t border-stone-700 pt-8 mt-12">
+                &copy; 2025 Savory Moments. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom Message Box -->
+    <div id="message-box">
+        <p id="message-text"></p>
+    </div>
+
+    <!-- JavaScript for Navigation -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const pageSections = document.querySelectorAll('.page-section');
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const contactForm = document.getElementById('contact-form');
+            const messageBox = document.getElementById('message-box');
+            const messageText = document.getElementById('message-text');
+
+            // Function to show a page
+            function showPage(pageId) {
+                // Hide all page sections
+                pageSections.forEach(section => {
+                    section.classList.remove('active');
+                });
+
+                // Show the target page
+                const targetPage = document.getElementById(`page-${pageId}`);
+                if (targetPage) {
+                    targetPage.classList.add('active');
+                }
+
+                // Update active state for nav links
+                navLinks.forEach(link => {
+                    if (link.dataset.page === pageId) {
+                        link.classList.add('active');
+                    } else {
+                        link.classList.remove('active');
+                    }
+                });
+
+                // Hide mobile menu after navigation
+                mobileMenu.classList.add('hidden');
+
+                // Scroll to top of page
+                window.scrollTo(0, 0);
+            }
+
+            // Add click event listeners to all nav links
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault(); // Stop default link behavior
+                    const pageId = link.dataset.page;
+                    if (pageId) {
+                        showPage(pageId);
+                    }
+                });
+            });
+
+            // Toggle mobile menu
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Handle contact form submission
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault(); // Prevent actual form submission
+
+                const name = document.getElementById('name').value;
+
+                // Show custom message
+                showMessage(`Thank you, ${name}! Your reservation request is confirmed.`);
+
+                // Reset form
+                contactForm.reset();
+            });
+
+            // Function to show the custom message box
+            function showMessage(message) {
+                messageText.textContent = message;
+                messageBox.classList.add('show');
+
+                // Hide message box after 3 seconds
+                setTimeout(() => {
+                    messageBox.classList.remove('show');
+                }, 3000);
+            }
+
+            // Initialize the home page
+            showPage('home');
+        });
+    </script>
+
+</body>
+
+</html>
